@@ -199,6 +199,52 @@ const decks = [
             { question: "Appendice D : Théorème de représentation de Riesz pour Lᵖ (1 ≤ p < +∞)", answer: "Le dual (Lᵖ(Ω))' est isométriquement isomorphe à Lᵖ'(Ω) via T : u ↦ Tu où Tu(f) = ∫_Ω f(x) u(x) dx et ∥Tu∥_(Lᵖ)' = ∥u∥_Lᵖ'." }
         ]
     },
+    {
+        id: "fourier-ch3",
+        category: "ANALYSE DE FOURIER",
+        title: "Chapitre 3 : Produit de convolution",
+        color: "#8e44ad", // Violet
+        icon: "🌀",
+        description: "Définition, support, convolution dans Lᵖ, inégalité de Young, suites régularisantes, dérivation et fonctions plateau.",
+        cards: [
+            // --- 1. Définitions et propriétés ---
+            { question: "Définition 1 : Produit de convolution f * g", answer: "Pour f, g : ℝᴺ → ℝ mesurables, (f * g)(x) = ∫_{ℝᴺ} f(x - y)g(y) dy pour presque tout x ∈ ℝᴺ (lorsque l'intégrale existe)." },
+            { question: "Propriété : Positivité et mesurabilité du produit de convolution", answer: "Si f et g sont mesurables positives, alors par le théorème de Fubini-Tonelli, f * g est mesurable et bien définie p.p. sur ℝᴺ." },
+            { question: "Propriété : Commutativité du produit de convolution", answer: "Par le changement de variable Y = x - y, on a f * g(x) = g * f(x) p.p. Le produit de convolution est commutatif." },
+            { question: "Proposition 1 : Support d'un produit de convolution", answer: "Si f * g est défini p.p., alors supp(f * g) ⊂ adhérence(supp f + supp g)." },
+            { question: "Conséquence sur le support de f * g si f et g sont à support compact", answer: "La somme algébrique de deux compacts étant compacte (donc fermée), supp(f * g) ⊂ supp f + supp g est également compact." },
+
+            // --- 2. Convolution L^p * L^q ---
+            { question: "Théorème 1 : Convolution dans le cas p et q conjugués (1/p + 1/q = 1)", answer: "Si f ∈ Lᵖ(ℝᴺ) et g ∈ L^q(ℝᴺ) avec 1/p + 1/q = 1, alors f * g ∈ C_b(ℝᴺ) et ∥f * g∥_∞ ≤ ∥f∥_p · ∥g∥_q." },
+            { question: "Complément au Théorème 1 : Cas 1 < p, q < +∞", answer: "Si 1 < p, q < +∞ (on exclut p=1 et q=∞), alors f * g tend vers 0 à l'infini : f * g ∈ C₀(ℝᴺ)." },
+            { question: "Lemme 1 : Propriété topologique de C₀(ℝᴺ)", answer: "C₀(ℝᴺ) est un sous-espace fermé de (C_b(ℝᴺ), ∥·∥_∞) : toute limite uniforme de fonctions de C₀(ℝᴺ) appartient à C₀(ℝᴺ)." },
+            { question: "Théorème 2 : Inégalité de Young (cas général)", answer: "Soient f ∈ Lᵖ(ℝᴺ), g ∈ L^q(ℝᴺ) et r ∈ [1, +∞] tels que 1/p + 1/q = 1 + 1/r. Alors f * g ∈ Lʳ(ℝᴺ) et ∥f * g∥_{Lʳ} ≤ ∥f∥_{Lᵖ} · ∥g∥_{L^q}." },
+            { question: "Cas particulier important de l'inégalité de Young : L¹ * L^q", answer: "Pour p = 1 et q ∈ [1, +∞], on a r = q : si f ∈ L¹ et g ∈ L^q, alors f * g ∈ L^q et ∥f * g∥_{L^q} ≤ ∥f∥_{L¹} · ∥g∥_{L^q}." },
+
+            // --- 3. Approximation de l'identité et suite régularisante ---
+            { question: "Définition 2 : Approximation de l'identité (f_ε)_{ε>0}", answer: "Famille dans L¹(ℝᴺ) vérifiant : (a) f_ε ≥ 0 et ∫_{ℝᴺ} f_ε(x) dx = 1 ∀ε > 0 ; (b) ∀δ > 0, lim_{ε→0⁺} ∫_{|x|≥δ} f_ε(x) dx = 0." },
+            { question: "Comment construire en pratique une approximation de l'identité ?", answer: "À partir de f ∈ L¹(ℝᴺ), f ≥ 0 non nulle, on pose c = (∫ f)⁻¹ et f_ε(x) = c · ε⁻ᴺ f(x / ε)." },
+            { question: "Théorème 3 (1) : Convergence d'une approximation de l'identité dans C_b(ℝᴺ)", answer: "Si f ∈ C_b(ℝᴺ), alors f_ε * f → f lorsque ε → 0⁺ uniformément sur tout compact de ℝᴺ." },
+            { question: "Théorème 3 (2) : Convergence d'une approximation de l'identité dans Lᵖ(ℝᴺ)", answer: "Si f ∈ Lᵖ(ℝᴺ) avec 1 ≤ p < +∞, alors f_ε * f → f dans Lᵖ(ℝᴺ) lorsque ε → 0⁺." },
+            { question: "Définition 3 : Suite régularisante (f_ε)_{ε>0}", answer: "Famille vérifiant : (a) f_ε ∈ D(ℝᴺ) (C^∞ à support compact) ; (b) f_ε ≥ 0 et ∫ f_ε = 1 ; (c) supp f_ε ⊂ B̄(0, ε)." },
+            { question: "Exemple canonique 1 de fonction génératrice de suite régularisante", answer: "f(x) = exp(-1 / (1 - ∥x∥²)) si ∥x∥ < 1, et 0 sinon. On a f ∈ D(ℝᴺ) et supp f = B̄(0, 1)." },
+            { question: "Remarque 3 : Suite régularisante indexée par n ∈ ℕ*", answer: "En posant ε = 1/n, on définit ρₙ(x) = c · nᴺ f(nx). On a alors ρₙ ∈ D(ℝᴺ), ∫ ρₙ = 1 et supp ρₙ ⊂ B̄(0, 1/n)." },
+
+            // --- 4. Convolution et dérivation ---
+            { question: "Notation multi-indice α = (α₁, ..., α_N) ∈ ℕᴺ", answer: "|α| = ∑ᵢ αᵢ et ∂^α g = ∂^{|α|}g / (∂x₁^{α₁} ... ∂x_N^{α_N})." },
+            { question: "Définition 4 : Espace C_b^k(ℝᴺ)", answer: "C_b^k(ℝᴺ) = { g ∈ C^k(ℝᴺ) ∣ ∂^α g ∈ L^∞(ℝᴺ) pour tout |α| ≤ k }." },
+            { question: "Théorème 4 : Dérivation d'un produit de convolution (L¹ * C_b^k)", answer: "Si f ∈ L¹(ℝᴺ) et g ∈ C_b^k(ℝᴺ), alors f * g ∈ C_b^k(ℝᴺ) et pour tout |α| ≤ k : ∂^α(f * g) = f * (∂^α g)." },
+            { question: "Proposition 2 : Régularisation par convolution avec (ρ_ε)", answer: "Pour (ρ_ε) régularisante : ∂^α(ρ_ε * f) = (∂^α ρ_ε) * f ∈ C^∞. De plus ρ_ε * f → f uniformément sur tout compact (si f ∈ C) ou dans Lᵖ (si f ∈ Lᵖ, 1 ≤ p < ∞)." },
+
+            // --- A. Appendice : Compléments ---
+            { question: "Appendice A.1 (Théorème 6) : Théorème des translations de Lebesgue", answer: "Pour f ∈ Lᵖ(ℝᴺ) avec 1 ≤ p < +∞, l'application h ↦ τ_h f (où τ_h f(x) = f(x + h)) est continue de ℝᴺ dans Lᵖ(ℝᴺ) : lim_{|h|→0} ∥τ_h f - f∥_{Lᵖ} = 0." },
+            { question: "Appendice A.2 (Définition 5) : Espace L¹_{loc}(Ω)", answer: "L¹_{loc}(Ω) = { f : Ω → ℝ (ou ℂ) mesurable ∣ f · 1_K ∈ L¹(Ω) pour tout compact K ⊂ Ω }." },
+            { question: "Appendice A.2 (Théorème 7 & Prop 3) : Convolution C_c^k(ℝᴺ) * L¹_{loc}(ℝᴺ)", answer: "Si f ∈ C_c^k(ℝᴺ) et g ∈ L¹_{loc}(ℝᴺ), alors f * g ∈ C^k(ℝᴺ) et ∂^α(f * g) = (∂^α f) * g pour |α| ≤ k. Si f ∈ D(ℝᴺ), alors f * g ∈ C^∞(ℝᴺ)." },
+            { question: "Appendice A.2 (Proposition 5) : Densité de D(Ω) dans Lᵖ(Ω)", answer: "Pour tout ouvert Ω ⊂ ℝᴺ et tout 1 ≤ p < +∞, l'espace D(Ω) = C_c^∞(Ω) est dense dans Lᵖ(Ω)." },
+            { question: "Appendice A.3 (Proposition 6) : Théorème de la fonction plateau (Cut-off function)", answer: "Soit Ω ouvert, K compact et O ouvert tels que K ⊂ O ⊂ Ō ⊂ Ω. Alors il existe θ ∈ D(Ω) telle que : 0 ≤ θ ≤ 1, θ ≡ 1 sur K, et θ ≡ 0 sur Ω \\ O." },
+            { question: "Construction de la fonction plateau θ_ε", answer: "On convolue une suite régularisante ρ_ε avec l'indicatrice du voisinage tubulaire K_ε = {x ∣ d(x, K) ≤ ε} : θ_ε = ρ_ε * 1_{K_ε} (avec 2ε choisi assez petit pour que K_{2ε} ⊂ O)." }
+        ]
+    },
 
     // ==========================================
     // 3. OPTIMISATION & RO - CHAPITRE 1
